@@ -30,16 +30,14 @@ RUN mkdir /var/solr/data
 ARG BUILD_DATE
 ARG VCS_REF
 ARG VERSION
-LABEL ca.unb.lib.generator="solr" \
-  com.microscaling.docker.dockerfile="/Dockerfile" \
-  com.microscaling.license="MIT" \
-  org.label-schema.build-date=$BUILD_DATE \
-  org.label-schema.description="solr-drupal provides a quickstart basis for local Solr development in Drupal 8." \
-  org.label-schema.name="solr-drupal" \
-  org.label-schema.schema-version="1.0" \
-  org.label-schema.vcs-ref=$VCS_REF \
-  org.label-schema.vcs-url="https://github.com/unb-libraries/docker-solr-drupal" \
-  org.label-schema.vendor="University of New Brunswick Libraries" \
-  org.label-schema.version=$VERSION \
-  org.opencontainers.image.authors="UNB Libraries <libsupport@unb.ca>" \
-  org.opencontainers.image.source="https://github.com/unb-libraries/docker-solr-drupal"
+ARG SEARCH_API_SOLR_VERSION
+LABEL org.opencontainers.image.authors="UNB Libraries <libsupport@unb.ca>" \
+  org.opencontainers.image.created="$BUILD_DATE" \
+  org.opencontainers.image.description="Solr 9.11 with the search_api_solr ${SEARCH_API_SOLR_VERSION} configset, for Drupal 9 to 11 sites." \
+  org.opencontainers.image.licenses="MIT" \
+  org.opencontainers.image.revision="$VCS_REF" \
+  org.opencontainers.image.source="https://github.com/unb-libraries/docker-solr-drupal" \
+  org.opencontainers.image.title="solr-drupal" \
+  org.opencontainers.image.url="https://github.com/unb-libraries/docker-solr-drupal" \
+  org.opencontainers.image.vendor="University of New Brunswick Libraries" \
+  org.opencontainers.image.version="$VERSION"
