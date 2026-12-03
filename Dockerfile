@@ -1,4 +1,4 @@
-FROM solr:9.10
+FROM ghcr.io/unb-libraries/solr:9.11
 
 ARG BUILD_DATE
 ARG VCS_REF
@@ -8,9 +8,6 @@ ENV SOLR_MODULES="extraction,langid,ltr,analysis-extras"
 
 ADD data /solr-conf
 COPY scripts /scripts
-VOLUME /var/solr
-
-USER solr
 RUN mkdir /var/solr/data
 
 LABEL ca.unb.lib.generator="solr" \
