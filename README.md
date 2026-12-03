@@ -6,7 +6,7 @@ Drupal module [search_api_solr](https://www.drupal.org/project/search_api_solr),
 instances run `ghcr.io/unb-libraries/solr`, and each core's configset lives on that instance's
 data volume.
 
-It adds three things to `ghcr.io/unb-libraries/solr:9.11`:
+It adds four things to `ghcr.io/unb-libraries/solr:9.11`:
 
 - `/solr-conf`: search_api_solr's own `jump-start/solr9/config-set`, taken unchanged from the
   module's release tarball at build time. The version is `SEARCH_API_SOLR_VERSION` in the
@@ -14,6 +14,10 @@ It adds three things to `ghcr.io/unb-libraries/solr:9.11`:
 - `SOLR_MODULES=extraction,langid,ltr,analysis-extras`: the Solr modules that configset loads
   classes from.
 - `/scripts/docker-entrypoint-multiple.sh`: creates any number of cores, then starts Solr.
+- Logging to the container's output only, set with upstream Solr's own variables:
+  `LOG4J_PROPS` points at Solr's `log4j2-console.xml`, `SOLR_REQUESTLOG_ENABLED=false`, and
+  `GC_LOG_OPTS` sends JVM warnings to stderr and writes no GC log. Read the logs with
+  `docker compose logs`.
 
 ## Use in a site's docker-compose.yml
 

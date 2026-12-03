@@ -20,6 +20,12 @@ FROM ghcr.io/unb-libraries/solr:9.11
 # The configset's solrconfig.xml loads classes from these Solr modules.
 ENV SOLR_MODULES="extraction,langid,ltr,analysis-extras"
 
+# Log to the container's output only: Solr's own console-only log4j2 configuration, no request
+# log, and JVM warnings on stderr with no GC log file.
+ENV LOG4J_PROPS="/opt/solr/server/resources/log4j2-console.xml" \
+  SOLR_REQUESTLOG_ENABLED="false" \
+  GC_LOG_OPTS="-Xlog:disable -Xlog:all=warning:stderr"
+
 COPY --from=configset /solr-conf /solr-conf
 COPY --chmod=755 scripts /scripts
 
