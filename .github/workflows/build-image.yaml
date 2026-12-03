@@ -1,4 +1,4 @@
-name: Build ghcr.io/unb-libraries/drupal
+name: Build ghcr.io/unb-libraries/solr-drupal
 
 on:
   pull_request:
