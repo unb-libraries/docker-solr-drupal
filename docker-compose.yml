@@ -1,15 +1,18 @@
+# Builds the image and starts it with two cores, to try a change before pushing it:
+#   docker compose up --build
+#   curl -s 'http://127.0.0.1:8983/solr/admin/cores?action=STATUS&wt=json'
 services:
-  drupal-solr-lib-unb-ca:
+  solr-drupal:
     build:
       context: .
-    expose:
-      - "8983"
-    networks:
-      - lib.unb.ca
+    ports:
+      - "127.0.0.1:8983:8983"
     entrypoint:
       - /scripts/docker-entrypoint-multiple.sh
-      - pages.lib.unb.ca:/solr-conf
+      - example.lib.unb.ca
+      - pages.example.lib.unb.ca:/solr-conf
+    volumes:
+      - solr-data:/var/solr/data
 
-networks:
-  lib.unb.ca:
-    name: lib.unb.ca
+volumes:
+  solr-data:
