@@ -14,10 +14,12 @@ It adds four things to `ghcr.io/unb-libraries/solr:9.11`:
 - `SOLR_MODULES=extraction,langid,ltr,analysis-extras`: the Solr modules that configset loads
   classes from.
 - `/scripts/docker-entrypoint-multiple.sh`: creates any number of cores, then starts Solr.
-- Logging to the container's output only, set with upstream Solr's own variables:
-  `LOG4J_PROPS` points at Solr's `log4j2-console.xml`, `SOLR_REQUESTLOG_ENABLED=false`, and
-  `GC_LOG_OPTS` sends JVM warnings to stderr and writes no GC log. Read the logs with
-  `docker compose logs`.
+- Logging to the container's output only, set up the way the `unblib-daemon-solr` chart in
+  `unb-libraries/kubernetes-metadata` sets up deployed Solr: `LOG4J_PROPS` points at
+  `/etc/solr/log4j2.xml`, upstream Solr's `log4j2.xml` with its file appenders removed;
+  `SOLR_REQUESTLOG_ENABLED=false`; and `GC_LOG_OPTS` sends JVM warnings to stdout and writes no
+  GC log. Read the logs with `docker compose logs`. When the chart's `log4j2.xml` changes, copy
+  it here.
 
 ## Use in a site's docker-compose.yml
 

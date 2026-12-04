@@ -20,14 +20,16 @@ FROM ghcr.io/unb-libraries/solr:9.11
 # The configset's solrconfig.xml loads classes from these Solr modules.
 ENV SOLR_MODULES="extraction,langid,ltr,analysis-extras"
 
-# Log to the container's output only: Solr's own console-only log4j2 configuration, no request
-# log, and JVM warnings on stderr with no GC log file.
-ENV LOG4J_PROPS="/opt/solr/server/resources/log4j2-console.xml" \
+# Log to the container's output only, as the unblib-daemon-solr chart in
+# unb-libraries/kubernetes-metadata sets up deployed Solr: log4j2.xml is upstream's with its file
+# appenders removed, there is no request log, and JVM warnings go to stdout with no GC log file.
+ENV LOG4J_PROPS="/etc/solr/log4j2.xml" \
   SOLR_REQUESTLOG_ENABLED="false" \
-  GC_LOG_OPTS="-Xlog:disable -Xlog:all=warning:stderr"
+  GC_LOG_OPTS="-Xlog:all=warning:stdout"
 
 COPY --from=configset /solr-conf /solr-conf
 COPY --chmod=755 scripts /scripts
+COPY log4j2.xml /etc/solr/log4j2.xml
 
 # Compose files mount a named volume at /var/solr/data. Docker seeds a new named volume from the
 # image's directory at that path, owner included, so the directory must exist and belong to solr.
